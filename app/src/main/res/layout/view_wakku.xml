@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Grafisches Datenfeld: Akku mit Füllung, Prozent und kJ. Nur RemoteViews-taugliche Views. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:paddingLeft="6dp"
+    android:paddingTop="4dp"
+    android:paddingRight="4dp"
+    android:paddingBottom="6dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <FrameLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1">
+
+            <ProgressBar
+                android:id="@+id/bar_green"
+                style="@android:style/Widget.ProgressBar.Horizontal"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:indeterminate="false"
+                android:max="100"
+                android:maxHeight="1000dp"
+                android:minHeight="0dp"
+                android:progress="100"
+                android:progressDrawable="@drawable/battery_green" />
+
+            <ProgressBar
+                android:id="@+id/bar_yellow"
+                style="@android:style/Widget.ProgressBar.Horizontal"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:indeterminate="false"
+                android:max="100"
+                android:maxHeight="1000dp"
+                android:minHeight="0dp"
+                android:progress="0"
+                android:progressDrawable="@drawable/battery_yellow"
+                android:visibility="gone" />
+
+            <ProgressBar
+                android:id="@+id/bar_red"
+                style="@android:style/Widget.ProgressBar.Horizontal"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:indeterminate="false"
+                android:max="100"
+                android:maxHeight="1000dp"
+                android:minHeight="0dp"
+                android:progress="0"
+                android:progressDrawable="@drawable/battery_red"
+                android:visibility="gone" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/text_pct"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:textColor="@color/battery_text"
+                    android:textSize="40sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/text_kj"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="10dp"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:textColor="@color/battery_text"
+                    android:textSize="20sp" />
+            </LinearLayout>
+        </FrameLayout>
+
+        <ImageView
+            android:layout_width="8dp"
+            android:layout_height="28dp"
+            android:scaleType="fitXY"
+            android:src="@drawable/battery_tip" />
+    </LinearLayout>
+</FrameLayout>

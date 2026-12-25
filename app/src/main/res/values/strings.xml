@@ -1,0 +1,20 @@
+<resources>
+    <string name="app_name">W′-Akku</string>
+    <string name="extension_name">W′-Akku</string>
+    <string name="field_name">W′-Akku</string>
+    <string name="field_description">Wie viel Kraft über deiner FTP noch übrig ist, als Akku in Prozent und kJ</string>
+    <string name="alert_title">W′-Akku %1$d %%</string>
+    <string name="alert_detail">Erst erholen, dann wieder antreten</string>
+
+    <string name="settings_title">W′-Akku</string>
+    <string name="settings_intro">Der Akku zeigt, wie viel Arbeit über deiner FTP du noch übrig hast. Fährst du über der FTP, leert er sich, darunter lädt er sich wieder auf. Bei einer neuen Fahrt ist er voll.</string>
+    <string name="label_cp">FTP in Watt</string>
+    <string name="label_wprime">W′ in kJ</string>
+    <string name="label_alert">Warnung unter (%)</string>
+    <string name="button_save">Speichern</string>
+    <string name="saved">Gespeichert</string>
+    <string name="error_cp">FTP zwischen 100 und 600 W</string>
+    <string name="error_wprime">W′ zwischen 5 und 60 kJ</string>
+    <string name="error_alert">Warnung zwischen 5 und 80 %</string>
+    <string name="settings_howto">So kommt das Feld auf deine Seite: Profil bearbeiten, Seite wählen, auf ein Datenfeld tippen und unter den Erweiterungen „W′-Akku“ auswählen.</string>
+</resources>

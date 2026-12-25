@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Akku mit Blitz -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <path
+        android:fillColor="#FF616161"
+        android:pathData="M6,14h32a2,2 0,0 1,2 2v16a2,2 0,0 1,-2 2h-32a2,2 0,0 1,-2 -2v-16a2,2 0,0 1,2 -2zM42,20h3v8h-3z" />
+    <path
+        android:fillColor="#FFFFCA28"
+        android:pathData="M8,18h28v12h-28z" />
+    <path
+        android:fillColor="#FF14130C"
+        android:pathData="M24,16l-7,10h5l-2,6l8,-10h-5z" />
+</vector>

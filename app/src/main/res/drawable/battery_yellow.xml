@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Akku-Füllung: grauer Rahmen mit Hintergrund, darüber die farbige Füllung -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@android:id/background">
+        <shape android:shape="rectangle">
+            <corners android:radius="8dp" />
+            <solid android:color="@color/battery_track" />
+            <stroke android:width="3dp" android:color="@color/battery_frame" />
+        </shape>
+    </item>
+    <item android:id="@android:id/progress">
+        <clip>
+            <shape android:shape="rectangle">
+                <corners android:radius="8dp" />
+                <solid android:color="@color/battery_yellow" />
+                <stroke android:width="3dp" android:color="@color/battery_frame" />
+            </shape>
+        </clip>
+    </item>
+</layer-list>
