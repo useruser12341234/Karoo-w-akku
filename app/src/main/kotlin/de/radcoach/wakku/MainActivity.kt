@@ -204,15 +204,19 @@ class MainActivity : Activity() {
                 cached.wPrimeJ?.let { kj(it) } ?: "–",
             )
             val form = eff.form
-            lines += if (form != null) {
-                getString(
-                    R.string.icu_form,
-                    if (form > 0) "+$form" else form.toString().replace('-', '−'),
-                    (eff.formFactor * 100).roundToInt().toString(),
-                    kj(eff.settings.wPrimeJ),
-                )
+            if (form != null) {
+                lines += getString(R.string.icu_form_day, dayLabel(eff.formDay), signed(form))
+                lines += if (eff.formFactor < 1.0) {
+                    getString(
+                        R.string.icu_form_cut,
+                        (eff.formFactor * 100).roundToInt().toString(),
+                        kj(eff.settings.wPrimeJ),
+                    )
+                } else {
+                    getString(R.string.icu_form_nocut)
+                }
             } else {
-                getString(R.string.icu_form_unknown)
+                lines += getString(R.string.icu_form_unknown)
             }
         }
         icu.lastError()?.let { lines += getString(R.string.icu_error, it) }
@@ -220,6 +224,15 @@ class MainActivity : Activity() {
     }
 
     private fun kj(joule: Int): String = String.format(Locale.GERMANY, "%.1f", joule / 1000.0)
+
+    private fun signed(v: Int): String = if (v > 0) "+$v" else v.toString().replace('-', '−')
+
+    /** "2026-12-27" wird zu "27.12." */
+    private fun dayLabel(day: String?): String {
+        val d = day ?: return getString(R.string.icu_today)
+        val parts = d.split("-")
+        return if (parts.size == 3) "${parts[2]}.${parts[1]}." else d
+    }
 
     private fun heading(text: Int): TextView = TextView(this).apply {
         setText(text)

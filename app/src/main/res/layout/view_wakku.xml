@@ -61,6 +61,12 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:gravity="center"
+                android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
                 android:orientation="horizontal">
 
                 <TextView
@@ -82,6 +88,19 @@
                     android:maxLines="1"
                     android:textColor="@color/battery_text"
                     android:textSize="20sp" />
+            </LinearLayout>
+
+            <!-- Nur wenn W′ wegen müder Form gekürzt ist -->
+            <TextView
+                android:id="@+id/text_form"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:includeFontPadding="false"
+                android:maxLines="1"
+                android:textColor="@color/battery_text"
+                android:textSize="14sp"
+                android:visibility="gone" />
             </LinearLayout>
         </FrameLayout>
 

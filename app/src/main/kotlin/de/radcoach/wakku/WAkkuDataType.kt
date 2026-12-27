@@ -83,6 +83,19 @@ object BatteryView {
         rv.setTextViewTextSize(R.id.text_kj, TypedValue.COMPLEX_UNIT_PX, pctSize * 0.5f)
         // In schmalen Feldern nur die Prozent zeigen
         rv.setViewVisibility(R.id.text_kj, if (w >= 300) View.VISIBLE else View.GONE)
+
+        // Ist W′ wegen müder Form gekürzt, steht das klein darunter, wenn Platz ist
+        val form = s.form
+        val showForm = form != null && s.formFactor < 1.0 && w >= 300 && h >= 140
+        if (showForm && form != null) {
+            val formText = if (form > 0) "+$form" else form.toString().replace('-', '−')
+            rv.setTextViewText(
+                R.id.text_form,
+                context.getString(R.string.field_form, formText, (s.formFactor * 100).roundToInt().toString()),
+            )
+            rv.setTextViewTextSize(R.id.text_form, TypedValue.COMPLEX_UNIT_PX, (pctSize * 0.36f).coerceAtLeast(12f))
+        }
+        rv.setViewVisibility(R.id.text_form, if (showForm) View.VISIBLE else View.GONE)
         return rv
     }
 }

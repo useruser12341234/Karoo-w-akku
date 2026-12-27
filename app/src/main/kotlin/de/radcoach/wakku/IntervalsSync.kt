@@ -56,8 +56,10 @@ object IntervalsSync {
         val wPrime = s.optInt("w_prime", 0).takeIf { it in 5_000..60_000 }
 
         // Form zum Tagesbeginn: Stand am Ende von gestern
+        val dayFormat = SimpleDateFormat("yyyy-MM-dd", Locale.US)
+        val today = dayFormat.format(Calendar.getInstance().time)
         val yesterday = Calendar.getInstance().apply { add(Calendar.DAY_OF_YEAR, -1) }
-        val day = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(yesterday.time)
+        val day = dayFormat.format(yesterday.time)
         val wellness = get(karoo, "$BASE/wellness/$day", headers)
         val form = if (wellness.statusCode in 200..299 && wellness.body != null) {
             val w = JSONObject(wellness.body)
@@ -69,7 +71,7 @@ object IntervalsSync {
             null
         }
 
-        val values = IcuValues(ftp, wPrime, form, System.currentTimeMillis())
+        val values = IcuValues(ftp, wPrime, form, System.currentTimeMillis(), if (form != null) today else null)
         store.saveValues(values)
         return Result.Ok(values)
     }

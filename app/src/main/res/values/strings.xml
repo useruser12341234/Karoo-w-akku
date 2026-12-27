@@ -27,7 +27,11 @@
     <string name="icu_status_never">Schlüssel gespeichert, noch nicht abgerufen.</string>
     <string name="icu_status_ok">Zuletzt abgerufen: %1$s</string>
     <string name="icu_values">FTP %1$s W, W′ %2$s kJ</string>
-    <string name="icu_form">Form %1$s, deshalb heute %2$s %% von W′, also %3$s kJ</string>
+    <string name="icu_form_day">Form zum Start in den %1$s: %2$s</string>
+    <string name="icu_form_cut">Deshalb rechnet die App heute mit %1$s %% von W′, also %2$s kJ</string>
+    <string name="icu_form_nocut">Kein Abzug auf W′</string>
+    <string name="icu_today">heutigen Tag</string>
+    <string name="field_form">Form %1$s · W′ %2$s %%</string>
     <string name="icu_form_unknown">Form unbekannt, W′ ohne Abzug</string>
     <string name="icu_error">Letzter Abruf fehlgeschlagen: %1$s</string>
     <string name="icu_busy">Rufe Werte aus Intervals ab …</string>

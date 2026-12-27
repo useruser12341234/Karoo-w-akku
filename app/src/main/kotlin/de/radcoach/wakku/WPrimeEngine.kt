@@ -26,6 +26,10 @@ data class WAkkuState(
     val wPrimeJ: Double,
     val alertPct: Int,
     val rideActive: Boolean,
+    /** Form aus Intervals zum Tagesbeginn, wenn bekannt */
+    val form: Int? = null,
+    /** Abzug auf W′ wegen der Form, 1.0 heißt kein Abzug */
+    val formFactor: Double = 1.0,
 ) {
     val percent: Double get() = WPrimeModel.percent(wbalJ, wPrimeJ)
 }
@@ -166,7 +170,12 @@ object WPrimeEngine {
     private fun isRideActive(): Boolean = rideState is RideState.Recording || rideState is RideState.Paused
 
     private fun publish(s: WAkkuSettings) {
-        _state.value = WAkkuState(wbal, s.wPrimeJ.toDouble(), s.alertPct, isRideActive())
+        val eff = settings?.effective()
+        _state.value = WAkkuState(
+            wbal, s.wPrimeJ.toDouble(), s.alertPct, isRideActive(),
+            form = eff?.form,
+            formFactor = eff?.formFactor ?: 1.0,
+        )
     }
 
     private fun resetFull(s: WAkkuSettings) {

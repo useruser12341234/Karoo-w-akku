@@ -24,6 +24,8 @@ data class EffectiveSettings(
     val form: Int?,
     /** Faktor auf W′ wegen der Form, 1.0 heißt kein Abzug */
     val formFactor: Double,
+    /** Der Tag, zu dessen Beginn die Form gilt, als yyyy-MM-dd */
+    val formDay: String?,
 )
 
 class Settings(context: Context) {
@@ -65,6 +67,7 @@ class Settings(context: Context) {
             baseWPrimeJ = baseW,
             form = form,
             formFactor = factor,
+            formDay = if (form != null) cached?.formDay else null,
         )
     }
 
@@ -85,6 +88,8 @@ data class IcuValues(
     val wPrimeJ: Int?,
     val form: Int?,
     val syncedAt: Long,
+    /** Der Tag, zu dessen Beginn die Form gilt, als yyyy-MM-dd */
+    val formDay: String? = null,
 )
 
 /** Speichert den Intervals-Schlüssel und die zuletzt abgerufenen Werte, nur auf dem Karoo. */
@@ -108,7 +113,7 @@ class IcuStore(context: Context) {
         val at = prefs.getLong(KEY_SYNCED_AT, 0L)
         if (at <= 0L) return null
         fun optInt(k: String): Int? = if (prefs.contains(k)) prefs.getInt(k, 0) else null
-        return IcuValues(optInt(KEY_FTP), optInt(KEY_WPRIME), optInt(KEY_FORM), at)
+        return IcuValues(optInt(KEY_FTP), optInt(KEY_WPRIME), optInt(KEY_FORM), at, prefs.getString(KEY_FORM_DAY, null))
     }
 
     fun saveValues(v: IcuValues) {
@@ -116,6 +121,7 @@ class IcuStore(context: Context) {
         if (v.ftp != null) e.putInt(KEY_FTP, v.ftp) else e.remove(KEY_FTP)
         if (v.wPrimeJ != null) e.putInt(KEY_WPRIME, v.wPrimeJ) else e.remove(KEY_WPRIME)
         if (v.form != null) e.putInt(KEY_FORM, v.form) else e.remove(KEY_FORM)
+        if (v.formDay != null) e.putString(KEY_FORM_DAY, v.formDay) else e.remove(KEY_FORM_DAY)
         e.putLong(KEY_SYNCED_AT, v.syncedAt).remove(KEY_ERROR).apply()
     }
 
@@ -130,6 +136,7 @@ class IcuStore(context: Context) {
         const val KEY_FTP = "ftp"
         const val KEY_WPRIME = "wprime_j"
         const val KEY_FORM = "form"
+        const val KEY_FORM_DAY = "form_day"
         const val KEY_SYNCED_AT = "synced_at"
         const val KEY_ERROR = "error"
     }
