@@ -68,8 +68,9 @@ object WPrimeEngine {
         settings = s
         prefs = appContext.getSharedPreferences("wakku_state", Context.MODE_PRIVATE)
         rideState = null
-        wbal = s.read().wPrimeJ.toDouble()
-        publish(s.read())
+        val eff = s.effective().settings
+        wbal = eff.wPrimeJ.toDouble()
+        publish(eff)
 
         job = CoroutineScope(SupervisorJob() + engineDispatcher).launch {
             launch {
@@ -105,7 +106,8 @@ object WPrimeEngine {
         job = null
     }
 
-    private fun currentSettings(): WAkkuSettings = settings?.read()
+    /** Die Werte zum Rechnen, mit FTP, W′ und Form aus Intervals, wenn verbunden */
+    private fun currentSettings(): WAkkuSettings = settings?.effective()?.settings
         ?: WAkkuSettings(Settings.DEFAULT_CP, Settings.DEFAULT_WPRIME_J, Settings.DEFAULT_ALERT_PCT)
 
     private fun onRideState(new: RideState) {

@@ -25,6 +25,16 @@ object WPrimeModel {
 
     fun percent(wbal: Double, wPrime: Double): Double =
         if (wPrime > 0.0) wbal / wPrime * 100.0 else 0.0
+
+    /**
+     * Abzug auf W′ bei müder Form (Fitness minus Ermüdung aus Intervals), eine Faustregel:
+     * ab −10 kein Abzug, darunter 1,5 % weniger je Punkt, höchstens 20 % weniger.
+     * Beispiel: Form −20 ergibt 85 %, Form −24 und tiefer 80 %.
+     */
+    fun formFactor(form: Int): Double {
+        if (form >= -10) return 1.0
+        return (1.0 - 0.015 * (-10 - form)).coerceAtLeast(0.8)
+    }
 }
 
 /**

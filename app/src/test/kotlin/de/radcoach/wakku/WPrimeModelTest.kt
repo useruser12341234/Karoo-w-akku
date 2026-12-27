@@ -37,6 +37,14 @@ class WPrimeModelTest {
     }
 
     @Test
+    fun formKuerztW_PrimeErstUnterMinusZehn() {
+        assertEquals(1.0, WPrimeModel.formFactor(5), 1e-9)
+        assertEquals(1.0, WPrimeModel.formFactor(-10), 1e-9)
+        assertEquals(0.85, WPrimeModel.formFactor(-20), 1e-9)
+        assertEquals(0.8, WPrimeModel.formFactor(-40), 1e-9)
+    }
+
+    @Test
     fun warnungKommtEinmalUndErstNachErholungWieder() {
         val gate = AlertGate()
         assertFalse(gate.update(40.0, 25.0))

@@ -17,5 +17,23 @@
     <string name="error_cp">FTP zwischen 100 und 600 W</string>
     <string name="error_wprime">W′ zwischen 5 und 60 kJ</string>
     <string name="error_alert">Warnung zwischen 5 und 80 %</string>
+    <string name="section_icu">Intervals.icu</string>
+    <string name="icu_intro">Mit deinem API-Schlüssel holt die App FTP, W′ und deine Form direkt aus Intervals: beim Start und dann alle 2 Stunden, nie während einer Fahrt. Bei müder Form rechnet sie mit weniger W′. Den Schlüssel findest du auf intervals.icu unter Einstellungen → Entwicklereinstellungen.</string>
+    <string name="icu_key_hint">API-Schlüssel</string>
+    <string name="button_icu_save">Schlüssel speichern und abrufen</string>
+    <string name="button_icu_sync">Jetzt abrufen</string>
+    <string name="button_icu_clear">Verbindung trennen</string>
+    <string name="icu_status_none">Nicht verbunden. Es gelten die Werte von Hand.</string>
+    <string name="icu_status_never">Schlüssel gespeichert, noch nicht abgerufen.</string>
+    <string name="icu_status_ok">Zuletzt abgerufen: %1$s</string>
+    <string name="icu_values">FTP %1$s W, W′ %2$s kJ</string>
+    <string name="icu_form">Form %1$s, deshalb heute %2$s %% von W′, also %3$s kJ</string>
+    <string name="icu_form_unknown">Form unbekannt, W′ ohne Abzug</string>
+    <string name="icu_error">Letzter Abruf fehlgeschlagen: %1$s</string>
+    <string name="icu_busy">Rufe Werte aus Intervals ab …</string>
+    <string name="icu_not_ready">Der Karoo ist noch nicht bereit, der Abruf startet gleich von selbst.</string>
+    <string name="icu_ok_toast">Werte aus Intervals übernommen</string>
+    <string name="section_manual">Von Hand</string>
+    <string name="manual_intro">FTP und W′ von Hand gelten nur, solange Intervals nicht verbunden ist. Die Warnschwelle gilt immer.</string>
     <string name="settings_howto">So kommt das Feld auf deine Seite: Profil bearbeiten, Seite wählen, auf ein Datenfeld tippen und unter den Erweiterungen „W′-Akku“ auswählen.</string>
 </resources>
