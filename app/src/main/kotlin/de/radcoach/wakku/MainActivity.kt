@@ -67,8 +67,16 @@ class MainActivity : Activity() {
                     error.text = ""
                     settings.write(WAkkuSettings(cp!!, (wKj!! * 1000).roundToInt(), alert!!))
                     Toast.makeText(this@MainActivity, R.string.saved, Toast.LENGTH_SHORT).show()
+                    finish()
                 }
             }
+        })
+
+        // Der Karoo hat keine Android-Navigationsleiste, deshalb ein eigener Knopf zum Verlassen
+        root.addView(Button(this).apply {
+            setText(R.string.button_close)
+            textSize = 18f
+            setOnClickListener { finish() }
         })
 
         root.addView(TextView(this).apply {

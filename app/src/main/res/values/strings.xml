@@ -11,7 +11,8 @@
     <string name="label_cp">FTP in Watt</string>
     <string name="label_wprime">W′ in kJ</string>
     <string name="label_alert">Warnung unter (%)</string>
-    <string name="button_save">Speichern</string>
+    <string name="button_save">Speichern und schließen</string>
+    <string name="button_close">Schließen, ohne zu speichern</string>
     <string name="saved">Gespeichert</string>
     <string name="error_cp">FTP zwischen 100 und 600 W</string>
     <string name="error_wprime">W′ zwischen 5 und 60 kJ</string>
